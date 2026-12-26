@@ -121,11 +121,13 @@ dependencies:
       url: https://gitcode.com/CPF-Flutter/fluttertpc_wakelock_plus.git
       path: wakelock_plus/ohos
       ref: e90d48ba31bd17a43c1406004794914a8090d1b8
+  # CPF-Flutter #113 adds the MediaSource methods required by SDK 26.0.1.
+  # Keep just_audio below on its earlier ref to avoid registering OHOS twice.
   just_audio_ohos:
     git:
       url: https://gitcode.com/CPF-Flutter/fluttertpc_just_audio.git
       path: just_audio/ohos
-      ref: a873331a9ac59588ea4b3741566873051439ae91
+      ref: eb88a25d4bed8f1b71352a152593a3a46c5d53d8
   flex_color_picker: 3.1.0
   zoom_widget: 2.0.1
   android_intent_plus: 5.3.0

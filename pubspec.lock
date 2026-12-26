@@ -1045,8 +1045,8 @@ packages:
     dependency: "direct main"
     description:
       path: "just_audio/ohos"
-      ref: a873331a9ac59588ea4b3741566873051439ae91
-      resolved-ref: a873331a9ac59588ea4b3741566873051439ae91
+      ref: eb88a25d4bed8f1b71352a152593a3a46c5d53d8
+      resolved-ref: eb88a25d4bed8f1b71352a152593a3a46c5d53d8
       url: "https://gitcode.com/CPF-Flutter/fluttertpc_just_audio.git"
     source: git
     version: "1.0.0"

@@ -21,6 +21,9 @@ The 3.44 Canary tag is required because current JHenTai dependencies require
 Dart 3.12. The latest stable Flutter OH 3.41 release only includes Dart 3.11.
 The SDK is pinned to a tag and must not be upgraded with `flutter upgrade`.
 
+The same Flutter OH revision also builds with DevEco command-line tools
+`26.0.1.450` and HarmonyOS SDK `26.0.1.130`. The target remains API 26.
+
 ## Commands
 
 Run all HarmonyOS Flutter commands through the project wrapper:
@@ -79,6 +82,13 @@ and pinned in `pubspec.yaml`. A package that is not listed in the generated
 `.flutter-plugins-dependencies` `ohos` section has no native HarmonyOS
 implementation and must not be assumed to work at runtime.
 
+The `just_audio_ohos` pin includes [CPF-Flutter's SDK 26.0.1 compatibility
+fix](https://gitcode.com/CPF-Flutter/fluttertpc_just_audio/pull/113) for
+`MediaSource`. The main `just_audio` package at that revision also declares
+`JustAudioOhosPlugin`. When updating either pin, check that
+`ohos/entry/src/main/ets/plugins/GeneratedPluginRegistrant.ets` registers
+that plugin exactly once.
+
 The current build registers these 19 OHOS plugins:
 
 ```text
@@ -136,9 +146,9 @@ The unsigned debug or release build is produced at:
 build\ohos\hap\entry-default-unsigned.hap
 ```
 
-Inspecting the packaged `module.json` should report bundle
-`top.jtmonster.jhentai.ohos`, version `8.0.16` (`333`), compile SDK
-`26.0.0.105`, target API 26, and minimum API 18.
+Inspect the packaged `module.json` for bundle `top.jtmonster.jhentai.ohos`,
+the version from `ohos/AppScope/app.json5`, the installed compile SDK version,
+target API 26, and minimum API 18.
 
 The HarmonyOS bundle name intentionally has the `.ohos` suffix. The Android
 application keeps `top.jtmonster.jhentai`, allowing the native HarmonyOS build
