@@ -27,6 +27,7 @@ class ReadSetting
   RxBool enableDoubleTapToScaleUp = false.obs;
   RxBool enableTapDragToScaleUp = false.obs;
   RxBool enableBottomMenu = false.obs;
+  RxBool enableAutoSwitchGallery = false.obs;
   Rx<DeviceDirection> deviceDirection = DeviceDirection.followSystem.obs;
   Rx<ReadDirection> readDirection = JPlatform.isMobile
       ? ReadDirection.top2bottomList.obs
@@ -160,6 +161,7 @@ class ReadSetting
     enableTapDragToScaleUp.value =
         map['enableTapDragToScaleUp'] ?? enableTapDragToScaleUp.value;
     enableBottomMenu.value = map['enableBottomMenu'] ?? enableBottomMenu.value;
+    enableAutoSwitchGallery.value = map['enableAutoSwitchGallery'] ?? enableAutoSwitchGallery.value;
     autoModeInterval.value = map['autoModeInterval'] ?? autoModeInterval.value;
     autoModeStyle.value = AutoModeStyle
         .values[map['autoModeStyle'] ?? AutoModeStyle.scroll.index];
@@ -233,6 +235,7 @@ class ReadSetting
       'enableDoubleTapToScaleUp': enableDoubleTapToScaleUp.value,
       'enableTapDragToScaleUp': enableTapDragToScaleUp.value,
       'enableBottomMenu': enableBottomMenu.value,
+      'enableAutoSwitchGallery': enableAutoSwitchGallery.value,
       'autoModeInterval': autoModeInterval.value,
       'autoModeStyle': autoModeStyle.value.index,
       'deviceDirection': deviceDirection.value.index,
@@ -428,6 +431,12 @@ class ReadSetting
   Future<void> saveEnableBottomMenu(bool value) async {
     log.debug('saveEnableBottomMenu:$value');
     enableBottomMenu.value = value;
+    await saveBeanConfig();
+  }
+
+  Future<void> saveEnableAutoSwitchGallery(bool value) async {
+    log.debug('saveEnableAutoSwitchGallery:$value');
+    enableAutoSwitchGallery.value = value;
     await saveBeanConfig();
   }
 

@@ -2,8 +2,8 @@
   "app": {
     "bundleName": "top.jtmonster.jhentai.ohos",
     "vendor": "JTMonster",
-    "versionCode": 341,
-    "versionName": "8.0.18",
+    "versionCode": 348,
+    "versionName": "8.0.18-ohos.2",
     "icon": "$media:app_icon",
     "label": "$string:app_name"
   }

@@ -5,6 +5,15 @@ import 'package:jhentai/src/utils/version_util.dart';
 
 void main() {
   group('HarmonyOS version comparison', () {
+    test('HAP version names round-trip without relaxing release tag validation', () {
+      const tag = 'v8.0.18-ohos.2';
+      expect(compareVersion(installedAppVersion('8.0.18'), tag), lessThan(0));
+      expect(compareVersion(installedAppVersion('8.0.18.2'), tag), 0);
+      expect(installedAppVersion('8.0.18.10'), '8.0.18-ohos.10');
+      expect(installedAppVersion('8.0.18-ohos.2'), '8.0.18-ohos.2');
+      expect(isValidAppVersion('v8.0.18.2'), isFalse);
+    });
+
     test('legacy installed versions equal the first OHOS revision', () {
       expect(compareVersion('8.0.14+332', 'v8.0.14-ohos.1'), 0);
       expect(compareVersion('v8.0.16', '8.0.16-ohos.1+333'), 0);

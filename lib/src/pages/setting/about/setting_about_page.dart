@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:jhentai/src/consts/jh_consts.dart';
 import 'package:jhentai/src/extension/widget_extension.dart';
+import 'package:jhentai/src/utils/version_util.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
@@ -31,7 +32,7 @@ class _SettingAboutPageState extends State<SettingAboutPage> {
       setState(() {
         appName = packageInfo.appName;
         packageName = packageInfo.packageName;
-        version = packageInfo.version;
+        version = installedAppVersion(packageInfo.version);
         buildNumber = packageInfo.buildNumber;
       });
     });

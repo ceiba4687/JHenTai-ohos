@@ -59,12 +59,15 @@ Update checks and the update dialog use the Releases in
 asset are eligible. Tags support `v8.0.16` and `v8.0.16-ohos.1` formats; a
 version without the OHOS suffix is treated as port revision 1.
 
-For a second port release of the same upstream version, use a matching suffix
-in the tag and installed version, for example tag `v8.0.16-ohos.2`, pubspec
-version `8.0.16-ohos.2+334`, and OHOS `versionName: 8.0.16-ohos.2`. Keep
-`pubspec.yaml` and `ohos/AppScope/app.json5` aligned and increment the build
-number / `versionCode` on every release. This lets the updater distinguish
-port revisions after installation. Build metadata does not affect comparison.
+For a second port release of the same upstream version, increment the OHOS
+revision as well as the build number. The updater ignores build metadata.
+For upstream `v8.0.18+348` (`826856df`), the release tag is
+`v8.0.18-ohos.2`, the pubspec version is `8.0.18-ohos.2+348`, and
+`ohos/AppScope/app.json5` uses `8.0.18-ohos.2` with version code `348`.
+
+Flutter OH converts the version name to `8.0.18.2` in the HAP. The About
+page and update check convert this installed version back to `8.0.18-ohos.2`.
+Keep the suffix on release tags so older OHOS builds can discover the update.
 
 ## Signing
 

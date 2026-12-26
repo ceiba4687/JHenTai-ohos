@@ -2,6 +2,13 @@ final RegExp _versionPattern = RegExp(r'^v?(\d+)\.(\d+)\.(\d+)(?:-ohos\.([1-9]\d
 
 bool isValidAppVersion(String version) => _versionPattern.hasMatch(version.trim());
 
+/// Flutter OH packages x.y.z-ohos.N as x.y.z.N in the HAP manifest.
+/// Only normalize installed versions so release tags stay strictly validated.
+String installedAppVersion(String version) => version.trim().replaceFirstMapped(
+      RegExp(r'^(\d+\.\d+\.\d+)\.([1-9]\d*)$'),
+      (match) => '${match[1]}-ohos.${match[2]}',
+    );
+
 /// Compares release tags and PackageInfo versions, ignoring build metadata.
 /// Legacy versions without an OHOS suffix represent the first port revision.
 int compareVersion(String a, String b) {
